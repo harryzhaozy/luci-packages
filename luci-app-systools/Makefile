@@ -3,7 +3,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_VERSION:=1.1.2-r1
-PKG_RELEASE:=
+PKG_RELEASE:=5
 
 LUCI_TITLE:=LuCI support for SysTools
 LUCI_PKGARCH:=all
