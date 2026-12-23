@@ -6,13 +6,11 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_ARCH_SPEEDTEST:=$(ARCH)
-
 PKG_NAME:=speedtestcli
 PKG_VERSION:=1.2.0
-PKG_RELEASE:=2
-PKG_SOURCE:=$(PKG_NAME)-binary-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://fw20.koolcenter.com/binary/SpeedTestCli/
+PKG_RELEASE:=3
+PKG_SOURCE:=ookla-speedtest-$(PKG_VERSION)-linux-x86_64.tgz
+PKG_SOURCE_URL:=https://install.speedtest.net/app/cli/
 PKG_HASH:=skip
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-binary-$(PKG_VERSION)
@@ -42,8 +40,7 @@ endef
 
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/speedtest.$(PKG_ARCH_SPEEDTEST) $(1)/usr/bin/speedtest
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/speedtest $(1)/usr/bin/speedtest
 endef
 
 $(eval $(call BuildPackage,$(PKG_NAME)))
-
