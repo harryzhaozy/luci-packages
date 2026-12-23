@@ -8,17 +8,20 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=speedtestcli
 PKG_VERSION:=1.2.0
-PKG_RELEASE:=3
+PKG_RELEASE:=4
+
 PKG_SOURCE:=ookla-speedtest-$(PKG_VERSION)-linux-x86_64.tgz
 PKG_SOURCE_URL:=https://install.speedtest.net/app/cli/
-PKG_HASH:=skip
+PKG_HASH:=5690596c54ff9bed63fa3732f818a05dbc2db19ad36ed68f21ca5f64d5cfeeb7
 
-PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-binary-$(PKG_VERSION)
+PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 
 PKG_BUILD_PARALLEL:=1
 PKG_USE_MIPS16:=0
 
 include $(INCLUDE_DIR)/package.mk
+
+PKG_UNPACK:=mkdir -p $(PKG_BUILD_DIR) && $(HOST_TAR) -C $(PKG_BUILD_DIR) -xzf $(DL_DIR)/$(PKG_SOURCE)
 
 define Package/$(PKG_NAME)
 	SECTION:=net
@@ -26,6 +29,7 @@ define Package/$(PKG_NAME)
 	SUBMENU:=Web Servers/Proxies
 	TITLE:=SpeedTestCli - network speed test
 	URL:=https://www.speedtest.net
+	DEPENDS:=@(x86_64)
 endef
 
 define Package/$(PKG_NAME)/description
